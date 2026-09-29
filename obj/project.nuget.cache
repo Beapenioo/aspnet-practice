@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "dgSpecHash": "LPMJmeLD+0s=",
+  "success": true,
+  "projectFilePath": "/Users/bea/Desktop/c# ve .net/aspnet-practice/aspnet-practice.csproj",
+  "expectedPackageFiles": [
+    "/Users/bea/.nuget/packages/microsoft.aspnetcore.openapi/10.0.10/microsoft.aspnetcore.openapi.10.0.10.nupkg.sha512",
+    "/Users/bea/.nuget/packages/microsoft.openapi/2.0.0/microsoft.openapi.2.0.0.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "'Microsoft.OpenApi' 2.0.0 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-v5pm-xwqc-g5wc güvenlik açığı var",
+      "projectPath": "/Users/bea/Desktop/c# ve .net/aspnet-practice/aspnet-practice.csproj",
+      "warningLevel": 1,
+      "filePath": "/Users/bea/Desktop/c# ve .net/aspnet-practice/aspnet-practice.csproj",
+      "libraryId": "Microsoft.OpenApi",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
+}
