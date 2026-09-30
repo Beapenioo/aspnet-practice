@@ -17,6 +17,7 @@ app.MapGet("/hello", () => "Hello, Welcome!");
 
 app.MapGet("/hello/{name}", (string name) => $"Hello {name}, Welcome!");
 
+app.MapPost("/students", (Student student) => student);
+
 app.Run();
-
-
+record Student(string Name, int StudentNumber);
