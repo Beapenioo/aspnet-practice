@@ -15,6 +15,8 @@ app.UseHttpsRedirection();
 
 app.MapGet("/hello", () => "Hello, Welcome!");
 
+app.MapGet("/hello/{name}", (string name) => $"Hello {name}, Welcome!");
+
 app.Run();
 
 
