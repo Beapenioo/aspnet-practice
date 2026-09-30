@@ -4,7 +4,12 @@ using Microsoft.AspNetCore.Mvc;
 [Route("students")]
 public class StudentsController : ControllerBase
 {
-    private static List<Student> students = new List<Student>();
+    private readonly List<Student> students;
+
+    public StudentsController(List<Student> students)
+    {
+        this.students = students;
+    }
 
     [HttpGet]
     public IActionResult GetAll()
