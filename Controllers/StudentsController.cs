@@ -30,8 +30,9 @@ public class StudentsController : ControllerBase
     public IActionResult Create(Student student)
     {
         students.Add(student);
-        return Ok(student);
+        return CreatedAtAction(nameof(GetById), new { id = student.Id }, student);
     }
+
 
     [HttpPut("{id}")]
     public IActionResult Update(int id, Student student)
