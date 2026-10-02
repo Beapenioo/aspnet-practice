@@ -4,23 +4,24 @@ using Microsoft.AspNetCore.Mvc;
 [Route("students")]
 public class StudentsController : ControllerBase
 {
-    private readonly List<Student> students;
+    private readonly AppDbContext context;
 
-    public StudentsController(List<Student> students)
+    public StudentsController(AppDbContext context)
     {
-        this.students = students;
+        this.context = context;
     }
+
 
     [HttpGet]
     public IActionResult GetAll()
     {
-        return Ok(students);
+        return Ok(context.Students);
     }
 
     [HttpGet("{id}")]
     public IActionResult GetById(int id)
     {
-        var check = students.FirstOrDefault(n => n.Id == id);
+        var check = context.Students.FirstOrDefault(n => n.Id == id);
         if (check == null)
         {
             return NotFound();
@@ -34,7 +35,8 @@ public class StudentsController : ControllerBase
     [HttpPost]
     public IActionResult Create(Student student)
     {
-        students.Add(student);
+        context.Students.Add(student);
+        context.SaveChanges();
         return CreatedAtAction(nameof(GetById), new { id = student.Id }, student);
     }
 
@@ -42,13 +44,14 @@ public class StudentsController : ControllerBase
     [HttpPut("{id}")]
     public IActionResult Update(int id, Student student)
     {
-        var check = students.FirstOrDefault(n => n.Id == id);
+        var check = context.Students.FirstOrDefault(n => n.Id == id);
 
         if (check != null)
         {
-            students.Remove(check);
+            context.Students.Remove(check);
             Student newStudent = new Student(id, student.Name, student.StudentNumber);
-            students.Add(newStudent);
+            context.Students.Add(newStudent);
+            context.SaveChanges();
             return Ok(newStudent);
         }
         else
@@ -60,11 +63,12 @@ public class StudentsController : ControllerBase
     [HttpDelete("{id}")]
     public IActionResult Delete(int id)
     {
-        var check = students.FirstOrDefault(n => n.Id == id);
+        var check = context.Students.FirstOrDefault(n => n.Id == id);
 
         if (check != null)
         {
-            students.Remove(check);
+            context.Students.Remove(check);
+            context.SaveChanges();
             return Ok(check);
         }
         else
