@@ -33,8 +33,9 @@ public class StudentsController : ControllerBase
     }
 
     [HttpPost]
-    public IActionResult Create(Student student)
+    public IActionResult Create(CreateStudentDto dto)
     {
+        var student = new Student(dto.Name, dto.StudentNumber);
         context.Students.Add(student);
         context.SaveChanges();
         return CreatedAtAction(nameof(GetById), new { id = student.Id }, student);
@@ -42,14 +43,14 @@ public class StudentsController : ControllerBase
 
 
     [HttpPut("{id}")]
-    public IActionResult Update(int id, Student student)
+    public IActionResult Update(int id, UpdateStudentDto student)
     {
         var check = context.Students.FirstOrDefault(n => n.Id == id);
 
         if (check != null)
         {
             context.Students.Remove(check);
-            Student newStudent = new Student(id, student.Name, student.StudentNumber);
+            Student newStudent = new Student(student.Name, student.StudentNumber, id);
             context.Students.Add(newStudent);
             context.SaveChanges();
             return Ok(newStudent);

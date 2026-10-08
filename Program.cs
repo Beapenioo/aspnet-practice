@@ -26,4 +26,6 @@ app.MapGet("/hello/{name}", (string name) => $"Hello {name}, Welcome!");
 
 app.MapControllers();
 app.Run();
-public record Student(int Id, string Name, int StudentNumber);
+public record Student(string Name, int StudentNumber, int Id = 0);
+public record CreateStudentDto(string Name, int StudentNumber);
+public record UpdateStudentDto(string Name, int StudentNumber);
