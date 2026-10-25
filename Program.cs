@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,9 +22,9 @@ if (app.Environment.IsDevelopment())
 app.Use(async (context, next) =>
 {
     Console.WriteLine($"İstek geldi: {context.Request.Method} {context.Request.Path}");
-    
+
     await next();   // ← burada "bir sonraki kapıya" geçiliyor (Controller'a kadar gidiyor)
-    
+
     Console.WriteLine($"İstek tamamlandı: {context.Response.StatusCode}");
 });
 
@@ -36,5 +37,13 @@ app.MapGet("/hello/{name}", (string name) => $"Hello {name}, Welcome!");
 app.MapControllers();
 app.Run();
 public record Student(string Name, int StudentNumber, int Id = 0);
-public record CreateStudentDto(string Name, int StudentNumber);
-public record UpdateStudentDto(string Name, int StudentNumber);
+
+public record CreateStudentDto(
+    [Required, StringLength(50, MinimumLength = 2)] string Name,
+    [Range(1, 10)] int StudentNumber
+);
+
+public record UpdateStudentDto(
+    [Required, StringLength(50, MinimumLength = 2)] string Name,
+    [Range(1, 10)] int StudentNumber
+);

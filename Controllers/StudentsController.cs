@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Mvc;
 public class StudentsController : ControllerBase
 {
     private readonly AppDbContext context;
+    private readonly ILogger<StudentsController> logger;
+
     public StudentsController(AppDbContext context, ILogger<StudentsController> logger)
     {
         this.context = context;
@@ -37,10 +39,18 @@ public class StudentsController : ControllerBase
     public IActionResult Create(CreateStudentDto dto)
     {
         var student = new Student(dto.Name, dto.StudentNumber);
-        context.Students.Add(student);
-        context.SaveChanges();
-        logger.LogInformation("Yeni öğrenci eklendi: {Name}", student.Name);
-        return CreatedAtAction(nameof(GetById), new { id = student.Id }, student);
+        if (context.Students.Any(s => s.StudentNumber == dto.StudentNumber))
+        {
+            return BadRequest("Bu öğrenci numarası zaten kayıtlı.");
+        }
+        else
+        {
+            context.Students.Add(student);
+            context.SaveChanges();
+            logger.LogInformation("Yeni öğrenci eklendi: {Name}", student.Name);
+
+            return CreatedAtAction(nameof(GetById), new { id = student.Id }, student);
+        }
     }
 
 
@@ -79,7 +89,4 @@ public class StudentsController : ControllerBase
             return NotFound();
         }
     }
-
-    private readonly ILogger<StudentsController> logger;
-
 }
