@@ -18,6 +18,15 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+app.Use(async (context, next) =>
+{
+    Console.WriteLine($"İstek geldi: {context.Request.Method} {context.Request.Path}");
+    
+    await next();   // ← burada "bir sonraki kapıya" geçiliyor (Controller'a kadar gidiyor)
+    
+    Console.WriteLine($"İstek tamamlandı: {context.Response.StatusCode}");
+});
+
 app.UseHttpsRedirection();
 
 app.MapGet("/hello", () => "Hello, Welcome!");
