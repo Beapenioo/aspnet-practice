@@ -5,11 +5,12 @@ using Microsoft.AspNetCore.Mvc;
 public class StudentsController : ControllerBase
 {
     private readonly AppDbContext context;
-
-    public StudentsController(AppDbContext context)
+    public StudentsController(AppDbContext context, ILogger<StudentsController> logger)
     {
         this.context = context;
+        this.logger = logger;
     }
+
 
 
     [HttpGet]
@@ -38,6 +39,7 @@ public class StudentsController : ControllerBase
         var student = new Student(dto.Name, dto.StudentNumber);
         context.Students.Add(student);
         context.SaveChanges();
+        logger.LogInformation("Yeni öğrenci eklendi: {Name}", student.Name);
         return CreatedAtAction(nameof(GetById), new { id = student.Id }, student);
     }
 
@@ -77,5 +79,7 @@ public class StudentsController : ControllerBase
             return NotFound();
         }
     }
+
+    private readonly ILogger<StudentsController> logger;
 
 }
