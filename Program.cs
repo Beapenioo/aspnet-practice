@@ -19,6 +19,21 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+app.Use(async (context, next) =>
+{
+    try
+    {
+        await next();
+    }
+    catch (Exception ex)
+    {
+        context.Response.StatusCode = 500;
+        context.Response.ContentType = "application/json";
+        await context.Response.WriteAsJsonAsync(new { error = "Beklenmeyen bir hata oluştu." });
+    }
+});
+
 app.Use(async (context, next) =>
 {
     Console.WriteLine($"İstek geldi: {context.Request.Method} {context.Request.Path}");
