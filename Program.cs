@@ -1,5 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +15,21 @@ builder.Services.AddSingleton<List<Student>>();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = builder.Configuration["Jwt:Issuer"],
+            ValidateAudience = false,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]))
+        };
+    });
+
 
 var app = builder.Build();
 
@@ -44,6 +63,9 @@ app.Use(async (context, next) =>
 });
 
 app.UseHttpsRedirection();
+app.UseAuthentication();
+app.UseAuthorization();
+
 
 app.MapGet("/hello", () => "Hello, Welcome!");
 
@@ -61,4 +83,15 @@ public record CreateStudentDto(
 public record UpdateStudentDto(
     [Required, StringLength(50, MinimumLength = 2)] string Name,
     [Range(1, 10)] int StudentNumber
+);
+public record User(string Username, string PasswordHash, int Id = 0);
+
+public record RegisterDto(
+    [Required, StringLength(50, MinimumLength = 2)] string Username,
+    [Required, StringLength(50, MinimumLength = 2)] string Password
+);
+
+public record LoginDto(
+    [Required, StringLength(50, MinimumLength = 2)] string Username,
+    [Required, StringLength(50, MinimumLength = 2)] string Password
 );

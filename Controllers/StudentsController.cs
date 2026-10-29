@@ -1,7 +1,9 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("students")]
+[Authorize]
 public class StudentsController : ControllerBase
 {
     private readonly AppDbContext context;
